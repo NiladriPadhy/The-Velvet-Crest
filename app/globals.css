@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-crest-ink: #16120f;
+    --color-crest-gold: #c2a15a;
+    --color-crest-cream: #f7f2e9;
+  }
+
+  * {
+    @apply border-crest-sand/60;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-crest-mist text-crest-charcoal font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-crest-ink;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-crest-gold/30 text-crest-ink;
+  }
+
+  /* Accessible focus ring */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    @apply outline-none ring-2 ring-crest-gold ring-offset-2 ring-offset-crest-mist;
+  }
+}
+
+@layer components {
+  .container-crest {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply font-body text-xs font-semibold uppercase tracking-eyebrow text-crest-gold;
+  }
+
+  .link-underline {
+    @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-crest-gold after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  /* Visually hidden but available to assistive tech (honeypot, skip link) */
+  .sr-only-field {
+    @apply absolute left-[-9999px] top-auto h-px w-px overflow-hidden;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-grain {
+    background-image: radial-gradient(rgba(22, 18, 15, 0.04) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+
+  /* CSS-only entrance used above the fold (does not wait for JS hydration,
+     keeping LCP fast). Staggered via inline animation-delay. */
+  @keyframes crest-rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .animate-rise {
+    animation: crest-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Respect reduced-motion globally as a safety net */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
